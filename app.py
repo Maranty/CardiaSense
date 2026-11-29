@@ -15,17 +15,17 @@ ROUTINE_FEATURES = ['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg']
 
 MODEL_CONFIG = {
     "Linear Regression Model": {
-        "file": "lr_model.joblib",
+        "file": "models/lr_model.joblib",
         "features": ALL_FEATURES,
         "shap": True,
     },
     "Linear Regression Model Routine": {
-        "file": "routine_lr_model.joblib",
+        "file": "models/routine_lr_model.joblib",
         "features": ROUTINE_FEATURES,
         "shap": True,
     },
     "Baseline Model": {
-        "file": "baseline_model.joblib",
+        "file": "models/baseline_model.joblib",
         "features": ALL_FEATURES,
         "shap": False,
     },
@@ -37,7 +37,7 @@ def load_assets():
     models = {
         name: joblib.load(cfg["file"]) for name, cfg in MODEL_CONFIG.items()
     }
-    shap_background = joblib.load("shap_background.joblib")
+    shap_background = joblib.load("models/shap_background.joblib")
     return models, shap_background
 
 
@@ -45,7 +45,6 @@ models, shap_background = load_assets()
 
 
 def get_background(features):
-
     bg_df = pd.DataFrame(shap_background, columns=ALL_FEATURES)
     return bg_df[features]
 
